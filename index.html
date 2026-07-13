@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saima Kitchen | Fine Dining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --bg-charcoal: #141414;
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.3);
+            --orange: #e65c00;
+            --orange-glow: rgba(230, 92, 0, 0.4);
+            --text-light: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --glass: rgba(20, 20, 20, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        /* Ambient Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: radial-gradient(circle at 80% 20%, rgba(230, 92, 0, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        #particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, var(--orange) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-5vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Reusable Components */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            color: var(--bg-black);
+            border: none;
+            box-shadow: 0 4px 15px var(--orange-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 92, 0, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--bg-black);
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        .section-padding {
+            padding: 8rem 10%;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 10%;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand-logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            overflow: hidden;
+        }
+
+        .hero-parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            z-index: -1;
+            background: linear-gradient(to right, rgba(10,10,10,0.9) 30%, rgba(10,10,10,0.2) 70%), 
+                        url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1920') center no-repeat;
+            background-size: cover;
+            will-change: transform;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(to right, var(--gold), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Features / Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background-color: var(--bg-charcoal);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title h2 span {
+            color: var(--gold);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-item {
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5), 0 0 15px var(--glass-border);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .menu-img-container {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .menu-meta {
+            padding: 2rem;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-header h3 {
+            font-size: 1.3rem;
+            color: var(--text-light);
+        }
+
+        .menu-price {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .menu-meta p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: linear-gradient(135deg, var(--orange), #b34700);
+            color: var(--text-light);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        /* Chef Special (Split Feature) */
+        .chef-section {
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+        }
+
+        .chef-image, .chef-content {
+            flex: 1;
+        }
+
+        .chef-image {
+            position: relative;
+            height: 550px;
+        }
+
+        .chef-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .chef-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--gold);
+            z-index: -1;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+        }
+
+        .chef-section:hover .chef-image::before {
+            top: 10px;
+            left: -10px;
+        }
+
+        .chef-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chef-content p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background-color: var(--bg-charcoal);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .review-card {
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '“';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.1);
+            font-family: 'Cinzel', serif;
+        }
+
+        .stars {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .review-card p {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .reviewer-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .reviewer-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Reservation Section */
+        .reservation-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reservation-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            z-index: -1;
+            background: linear-gradient(rgba(10,10,10,0.85), rgba(10,10,10,0.85)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920') center no-repeat;
+            background-size: cover;
+        }
+
+        .booking-form {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .form-group select option {
+            background-color: var(--bg-charcoal);
+            color: var(--text-light);
+        }
+
+        .booking-form .btn {
+            width: 100%;
+            padding: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 4rem 10% 2rem 10%;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-col p, .footer-col ul {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            color: rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .navbar { padding: 1.5rem 5%; }
+            .navbar.scrolled { padding: 1rem 5%; }
+            .section-padding { padding: 5rem 5%; }
+            .hero { padding: 0 5%; }
+            .hero-content h1 { font-size: 3rem; }
+            .chef-section { flex-direction: column; gap: 3rem; }
+            .chef-image { width: 100%; height: 400px; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-cta { flex-direction: column; gap: 1rem; }
+            .booking-form { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+    <div id="particle-container"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="brand-logo">PORT<span>FOLIO</span></a>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="#about">Our Chef</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="contact.html">Reservation</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-parallax-bg" id="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="reveal">Savor the <br>Art of <span>Fine Dining</span></h1>
+            <p class="reveal">An immersive culinary odyssey where traditional mastery meets modern structural elegance. Every plate tells a carefully curated story.</p>
+            <div class="hero-cta reveal">
+                <a href="contact.html" class="btn btn-primary">contact us</a>
+                <a href="menu.html" class="btn btn-outline">Explore Menu</a>
+            </div>
+            
+            
+                    
+                    
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Menu Section -->
+    <section id="menu" class="menu-section section-padding">
+        <div class="section-title reveal">
+            <p>Selected Masterpieces</p>
+            <h2>Featured <span>Dishes</span></h2>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Item 1 -->
+            <div class="menu-item glass-card reveal">
+                <span class="tag">Signature</span>
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600" alt="Glazed Atlantic Salmon">
+                </div>
+                <div class="menu-meta">
+                    <div class="menu-header">
+                        <h3>Protein bowl</h3>
+                        <span class="menu-price">RS:1299</span>
+                    </div>
+                    <p>Pan-seared Atlantic salmon with a rich honey-miso glaze, charred baby bok choy, and ginger-infused jasmine rice.</p>
+                  <button
+class="btn btn-primary add-to-cart-btn"
+onclick="window.open('https://wa.me/447915007157?text=Hello!%20I%20want%20to%20order%20the%20Gilded%20Chocolate%20Dome.','_blank')">
+Order Now
+</button>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-item glass-card reveal">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600" alt="Smoked Wagyu Fillet">
+                </div>
+                <div class="menu-meta">
+                    <div class="menu-header">
+                        <h3>Kababs</h3>
+                        <span class="menu-price">RS:3400</span>
+                    </div>
+                    <p>A7 grade smoked Wagyu steak served with white truffle potato purée, wild forest mushrooms, and bone marrow reduction.</p>
+                   <button
+class="btn btn-primary add-to-cart-btn"
+onclick="window.open('https://wa.me/447915007157?text=Hello!%20I%20want%20to%20order%20the%20Gilded%20Chocolate%20Dome.','_blank')">
+Order Now
+</button>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-item glass-card reveal">
+                <span class="tag"></span>
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600" alt="Truffle Burrata Artisan Pizza">
+                </div>
+                <div class="menu-meta">
+                    <div class="menu-header">
+                        <h3>Pizza</h3>
+                        <span class="menu-price">RS:1500</span>
+                    </div>
+                    <p>House-made sourdough base, fresh heirloom tomatoes, creamy burrata cheese ball, shaved black truffle oil, and organic basil.</p>
+                    <button
+class="btn btn-primary add-to-cart-btn"
+onclick="window.open('https://wa.me/447915007157?text=Hello!%20I%20want%20to%20order%20the%20Gilded%20Chocolate%20Dome.','_blank')">
+Order Now
+</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef Section -->
+    <section id="about" class="chef-section section-padding">
+        <div class="chef-image reveal">
+            
+        </div>
+        <div class="chef-content reveal">
+            <div class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                <p>The Visionary Mind</p>
+                <h2>Chef <span>XYZ</span></h2>
+            </div>
+            <p>With over fifteen years spent texturing profiles across elite culinary centers in Europe and Asia, Chef Saima balances classic culinary foundations with bold, modern structural interpretation.</p>
+            <p>Our kitchen functions as a precise design house. Every herb is selected purposefully, and flavors are layered to offer unexpected progression from the initial bite through the final dynamic note.</p>
+            <a href="#reserve" class="btn btn-primary">Table Booking</a>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews-section section-padding">
+        <div class="section-title reveal">
+            <p>Guest Experiences</p>
+            <h2>Verified <span>Reviews</span></h2>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card glass-card reveal">
+                <div class="stars">★★★★★</div>
+                <p>"The Wagyu fillet was honestly revelatory. But it’s the design and ambience—the gorgeous glass accents and dark, intimate lighting—that makes the meal an absolute event."</p>
+                <div class="reviewer">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100" alt="Marcus Vance" class="reviewer-img">
+                    <div class="reviewer-info">
+                        <h4>Marcus Vance</h4>
+                        <span>Food Critic</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card glass-card reveal">
+                <div class="stars">★★★★★</div>
+                <p>"Saima Kitchen brings a completely refreshing, modern aesthetic to fine dining. Incredible service, flawless mixology, and the salmon glaze is perfect."</p>
+                <div class="reviewer">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100" alt="Elena Rostova" class="reviewer-img">
+                    <div class="reviewer-info">
+                        <h4>Elena Rostova</h4>
+                        <span>Lifestyle Journalist</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reserve" class="reservation-section section-padding">
+        <div class="reservation-bg" id="reserve-bg"></div>
+        <div class="booking-form glass-card reveal">
+            <div class="section-title" style="margin-bottom: 2.5rem;">
+                <p>Join Us Tonight</p>
+                <h2>Secure Your <span>Table</span></h2>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Reservation Request Received!');">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="" disabled selected>Number of Guests</option>
+                            <option>1 Guest</option>
+                            <option>2 Guests</option>
+                            <option>4 Guests</option>
+                            <option>6+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Confirm Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>PORTFOLIO</h4>
+                <p>Redefining sensory architectural cuisine with strict modern refinement.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hours</h4>
+                <ul>
+                    <li>Mon - Thu: 5:00 PM - 11:00 PM</li>
+                    <li>Fri - Sun: 4:00 PM - Midnight</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li>Email: ...........@gmail.com
+                      
+                  </li>
+                    
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Saima Kitchen. Engineered for Excellence.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Floating Food / Ember Particles
+        const container = document.getElementById('particle-container');
+        const particleCount = 25;
+        
+        for(let i = 0; i<particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const size = Math.random() * 6 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.animationDuration = `${Math.random() * 12 + 8}s`;
+            particle.style.animationDelay = `${Math.random() * 8}s`;
+            
+            container.appendChild(particle);
+        }
+
+        // Sticky Navbar and Parallax Scrolling Effects
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            const topDistance = window.scrollY;
+            document.getElementById('hero-bg').style.transform = `translateY(${topDistance * 0.3}px)`;
+            
+            const reserveSection = document.getElementById('reserve');
+            if (reserveSection) {
+                document.getElementById('reserve-bg').style.transform = `translateY(${(topDistance - reserveSection.offsetTop) * 0.2}px)`;
+            }
+        });
+
+        // Smooth Entrance Scroll Observer (Reveal items)
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    const counters = entry.target.querySelectorAll('.counter');
+                    if(counters.length > 0) {
+                        counters.forEach(counter => animateCounter(counter));
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Data Counter Animation
+        function animateCounter(counter) {
+            const target = +counter.getAttribute('data-target');
+            let current = 0;
+            const speed = target > 20 ? 30 : 200; 
+            
+            const updateCount = () => {
+                current += 1;
+                if(current < target) {
+                    counter.innerText = current + (target === 98 ? 'k+' : '');
+                    setTimeout(updateCount, speed);
+                } else {
+                    counter.innerText = target + (target === 98 ? 'k+' : '');
+                }
+            };
+            updateCount();
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

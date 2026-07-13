@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saima Kitchen | Contact & Reservations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --bg-charcoal: #141414;
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.3);
+            --orange: #e65c00;
+            --orange-glow: rgba(230, 92, 0, 0.4);
+            --text-light: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --glass: rgba(20, 20, 20, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .brand-logo {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        /* Ambient Backgrounds */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: radial-gradient(circle at 10% 20%, rgba(230, 92, 0, 0.06) 0%, transparent 60%),
+                        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        #particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, var(--orange) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-5vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Reusable Glassmorphism & UI Components */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            color: var(--bg-black);
+            box-shadow: 0 4px 15px var(--orange-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 92, 0, 0.6);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand-logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        /* Header Banner */
+        .contact-header {
+            padding: 10rem 10% 3rem 10%;
+            text-align: center;
+        }
+
+        .contact-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-header h1 span {
+            background: linear-gradient(to right, var(--gold), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Main Contact & Form Section */
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5% 6rem 5%;
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 4rem;
+        }
+
+        /* Left Column: Info Hub */
+        .info-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            padding: 2rem;
+        }
+
+        .info-card h3 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 2px solid var(--orange);
+            padding-left: 0.8rem;
+        }
+
+        .info-card p, .info-card li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+            box-shadow: 0 0 10px var(--gold-glow);
+            transform: translateY(-3px);
+        }
+
+        /* Right Column: Interactive Form Card */
+        .form-switcher {
+            display: flex;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 2rem;
+        }
+
+        .switch-tab {
+            flex: 1;
+            padding: 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .switch-tab.active {
+            color: var(--gold);
+            border-bottom: 2px solid var(--gold);
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .interactive-form-box {
+            padding: 3rem;
+        }
+
+        .form-pane {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .form-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 15px var(--orange-glow);
+        }
+
+        .form-group select option {
+            background-color: var(--bg-charcoal);
+            color: var(--text-light);
+        }
+
+        /* Map & FAQ Section */
+        .map-faq-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5% 8rem 5%;
+            display: grid;
+            grid-template-columns: 1.51fr 1.49fr;
+            gap: 4rem;
+        }
+
+        /* Simulated Map / Embed Placeholder */
+        .map-wrapper {
+            position: relative;
+            height: 450px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(10,10,10,0.6), rgba(10,10,10,0.6)), 
+                        url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800') center no-repeat;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .map-placeholder h4 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ Accordion Component */
+        .faq-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-header-btn {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: var(--glass);
+            border: none;
+            color: var(--text-light);
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-header-btn:hover {
+            color: var(--gold);
+        }
+
+        .faq-header-btn::after {
+            content: '+';
+            font-size: 1.4rem;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active {
+            border-color: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .faq-item.active .faq-header-btn::after {
+            content: '−';
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            background: rgba(10, 10, 10, 0.4);
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 500px;
+            transition: max-height 0.4s cubic-bezier(1, 0, 1, 0);
+        }
+
+        .faq-body-text {
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Global Floating WhatsApp Trigger Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 4rem 10% 2rem 10%;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .footer-bottom {
+            color: rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 968px) {
+            .contact-container, .map-faq-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .contact-header h1 { font-size: 2.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .navbar { padding: 1.2rem 5%; }
+            .nav-links { display: none; }
+            .contact-header { padding: 8rem 5% 2rem 5%; }
+            .contact-header h1 { font-size: 2.2rem; }
+            .interactive-form-box { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+    <div id="particle-container"></div>
+
+    <!-- Floating WhatsApp Action (Configured with +447915007157) -->
+    <a href="https://wa.me/447915007157" target="_blank" class="whatsapp-float" title="Message us on WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 2.01 14.069.99 11.45.989c-5.414 0-9.82 4.357-9.824 9.774-.002 2.01.543 3.97 1.571 5.694l-.994 3.633 3.74-.958zm13.111-7.234c-.21-.104-1.244-.614-1.437-.683-.193-.07-.333-.104-.473.104-.14.21-.543.684-.666.825-.123.14-.246.158-.456.053-.211-.104-.89-.327-1.696-1.042-.627-.56-1.05-1.25-1.173-1.46-.123-.21-.013-.324.092-.429.095-.095.21-.246.316-.369.105-.123.14-.21.21-.351.07-.14.035-.263-.018-.369-.053-.104-.473-1.14-.648-1.562-.171-.412-.343-.356-.473-.356h-.403c-.14 0-.369.053-.562.263-.193.21-.737.72-.737 1.754s.754 2.035.86 2.175c.105.14 1.484 2.266 3.59 3.178.502.217.893.347 1.198.444.505.16 1.01.137 1.391.08.423-.061 1.244-.509 1.417-1.001.171-.49.171-.911.121-.998-.051-.088-.193-.14-.403-.244z"/>
+        </svg>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo">port<span>folio</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+           
+            <li><a href="#" class="active">Reservation</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header Banner -->
+    <header class="contact-header">
+        <h1 class="reveal">Connect With <span>Us</span></h1>
+        <p class="reveal">Have questions regarding our ingredients, private catering experiences, or hosting a curated banquet event? Contact Saima Kitchen directly.</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="contact-container">
+        <!-- Sidebar Columns -->
+        <section class="info-sidebar">
+            <!-- Details Card -->
+            <div class="info-card glass-card reveal">
+                <h3>Contact Info</h3>
+                <p><strong>Address:</strong> .........................</p>
+                <p><strong>Reservations:</strong> +44 7915 007157</p>
+                <p><strong>Email:</strong> ..........@gmail.com</p>
+                
+                <div class="social-icons">
+                    <a href="#" class="social-icon" title="Instagram">IG</a>
+                    <a href="#" class="social-icon" title="Facebook">FB</a>
+                    <a href="#" class="social-icon" title="Twitter">TW</a>
+                </div>
+            </div>
+
+            <!-- Hours Card -->
+            <div class="info-card glass-card reveal">
+                <h3>Our Hours</h3>
+                <ul>
+                    <li><strong>Monday - Thursday:</strong> 5:00 PM - 11:00 PM</li>
+                    <li><strong>Friday - Sunday:</strong> 4:00 PM - Midnight</li>
+                </ul>
+                <div style="margin-top: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="width: 10px; height: 10px; background-color: #25d366; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #25d366;"></span>
+                    <span id="open-status" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: var(--text-light);">Checking Status...</span>
+                </div>
+            </div>
+
+            <!-- Fast WhatsApp Card (Configured with +447915007157) -->
+            <div class="info-card glass-card reveal">
+                <h3>Quick Connect</h3>
+                <p style="margin-bottom: 1.5rem;">Get instant responses regarding reservations or catering services from our front-of-house coordinator.</p>
+                <a href="https://wa.me/447915007157" target="_blank" class="btn btn-whatsapp">
+                    <svg viewBox="0 0 24 24" style="width:18px; height:18px; fill:#fff;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 2.01 14.069.99 11.45.989c-5.414 0-9.82 4.357-9.824 9.774-.002 2.01.543 3.97 1.571 5.694l-.994 3.633 3.74-.958zm13.111-7.234c-.21-.104-1.244-.614-1.437-.683-.193-.07-.333-.104-.473.104-.14.21-.543.684-.666.825-.123.14-.246.158-.456.053-.211-.104-.89-.327-1.696-1.042-.627-.56-1.05-1.25-1.173-1.46-.123-.21-.013-.324.092-.429.095-.095.21-.246.316-.369.105-.123.14-.21.21-.351.07-.14.035-.263-.018-.369-.053-.104-.473-1.14-.648-1.562-.171-.412-.343-.356-.473-.356h-.403c-.14 0-.369.053-.562.263-.193.21-.737.72-.737 1.754s.754 2.035.86 2.175c.105.14 1.484 2.266 3.59 3.178.502.217.893.347 1.198.444.505.16 1.01.137 1.391.08.423-.061 1.244-.509 1.417-1.001.171-.49.171-.911.121-.998-.051-.088-.193-.14-.403-.244z"/></svg>
+                    WhatsApp Chat
+                </a>
+            </div>
+        </section>
+
+        <!-- Dynamic Form Module Switcher -->
+         
+
+            <!-- Reservation Pane -->
+            
+    </main>
+
+    <!-- Map & FAQ section -->
+    <section class="map-faq-container">
+        <!-- Interactive Map Placeholder -->
+       
+                <p style="color: var(--text-muted); max-width: 320px; font-size: 0.9rem; margin-bottom: 1.5rem;">
+                   
+                </p>
+                
+            </div>
+        </div>
+
+        <!-- FAQ Component -->
+       
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            &copy; 2026 Saima Kitchen. Engineered for Exceptional Hospitality.
+        </div>
+    </footer>
+
+    <!-- Scripting Engine -->
+    <script>
+        // Floating Ember Particles Setup
+        const container = document.getElementById('particle-container');
+        const particleCount = 20;
+        
+        for(let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 5 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.animationDuration = `${Math.random() * 10 + 8}s`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            container.appendChild(particle);
+        }
+
+        // Active Scroll Observer for Animations (Reveals)
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Form Switcher Engine
+        const tabs = document.querySelectorAll('.switch-tab');
+        const panes = document.querySelectorAll('.form-pane');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                panes.forEach(p => p.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(tab.getAttribute('data-pane')).classList.add('active');
+            });
+        });
+
+        // FAQ Interactive Accordion Engine
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-header-btn');
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Dynamic Real-time Open/Closed Status Calculator
+        const statusText = document.getElementById('open-status');
+        const checkStatus = () => {
+            const now = new Date();
+            const hour = now.getHours();
+            
+            // Checking: Mon-Thu 5PM-11PM, Fri-Sun 4PM-12AM
+            const isWeekend = [0, 5, 6].includes(now.getDay()); // Sun, Fri, Sat
+            let isOpen = false;
+
+            if (isWeekend) {
+                if (hour >= 16 && hour < 24) isOpen = true;
+            } else {
+                if (hour >= 17 && hour < 23) isOpen = true;
+            }
+
+            if (isOpen) {
+                statusText.innerText = "We are currently open tonight";
+                statusText.style.color = "#25d366";
+            } else {
+                statusText.innerText = "Currently closed (Opens daily at 4/5 PM)";
+                statusText.style.color = "var(--orange)";
+            }
+        };
+        checkStatus();
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
